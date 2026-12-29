@@ -17,6 +17,14 @@ Ejecutar un modelo en infraestructura propia evita enviar datos a un proveedor e
 
 Esta guía define siete controles. Los cinco primeros reducen la probabilidad de introducir un modelo malicioso. Los dos últimos limitan el impacto si los anteriores fallan.
 
+## Soberanía de datos
+
+Con un modelo local, las direcciones IP, los registros y la información sensible de la organización no tienen que enviarse a un proveedor de IA para analizarlos.
+
+Esto solo se cumple si tampoco salen por otras vías: modelos en la nube de la propia aplicación, herramientas del agente, telemetría o puertos expuestos. Por ese motivo, esta guía ejecuta el modelo en un contenedor sin red.
+
+Las vías de salida, la forma de comprobarlo y la correspondencia con ISO/IEC 27001, ISO/IEC 42001, CIS Controls y NIST están en [docs/soberania-de-datos.md](docs/soberania-de-datos.md).
+
 ## Alcance
 
 **Incluye** modelos en formato GGUF y safetensors obtenidos de Hugging Face, y su ejecución con llama.cpp u Ollama en Linux o WSL2.
@@ -147,6 +155,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 | [docs/requisitos.md](docs/requisitos.md) | Hardware, drivers de NVIDIA en Ubuntu, Kali y WSL2, Docker y problemas frecuentes |
 | [docs/modelos.md](docs/modelos.md) | Modelos para Blue Team y Red Team con 10, 12, 16, 24 y 32 GB de VRAM |
 | [docs/controles.md](docs/controles.md) | Modelo de amenazas y detalle de los siete controles |
+| [docs/soberania-de-datos.md](docs/soberania-de-datos.md) | Protección de la información sensible y vías de salida de datos |
 | [docs/ollama.md](docs/ollama.md) | Configuración segura de Ollama |
 | [docs/respuesta-a-incidentes.md](docs/respuesta-a-incidentes.md) | Actuación ante un modelo sospechoso |
 | [docs/marcos-de-referencia.md](docs/marcos-de-referencia.md) | Correspondencia con NIST (AI RMF, AI 600-1, SP 800-218A y AI 100-2), ISO/IEC 42001 y CIS Controls |
