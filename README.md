@@ -86,6 +86,14 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 - `revisar_gguf.py` también procesa el archivo. Ante un modelo de alto riesgo, debe ejecutarse en una máquina virtual.
 - Un contenedor comparte el núcleo con el anfitrión y no ofrece el aislamiento de una máquina virtual.
 
+## Estado de las pruebas
+
+| Componente | Estado |
+|---|---|
+| `descargar.sh` y `revisar_gguf.py` | Probados con el GGUF oficial de Qwen2.5-0.5B-Instruct |
+| `ejecutar-aislado.sh`, modos `chat` y `servidor` | Probados con el paquete de llama.cpp de conda-forge. Pendiente con la imagen oficial de Docker |
+| Uso de GPU, puente TCP con `socat` y configuración de Ollama | Pendientes de prueba |
+
 ## Fuentes
 
 - JFrog Security Research. [Agent Takeout](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)
@@ -96,3 +104,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 - Ollama. [FAQ](https://docs.ollama.com/faq)
 - CERT Polska. [CVE-2026-103663](https://cert.pl/en/posts/2026/10/CVE-2026-103663/)
 - NIST. [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+## Licencia
+
+Distribuido bajo la [licencia MIT](LICENSE).
