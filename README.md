@@ -74,7 +74,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 | [docs/controles.md](docs/controles.md) | Modelo de amenazas y detalle de los siete controles |
 | [docs/ollama.md](docs/ollama.md) | Configuración segura de Ollama |
 | [docs/respuesta-a-incidentes.md](docs/respuesta-a-incidentes.md) | Actuación ante un modelo sospechoso |
-| [docs/marcos-de-referencia.md](docs/marcos-de-referencia.md) | Correspondencia con NIST AI RMF, ISO/IEC 42001 y CIS Controls |
+| [docs/marcos-de-referencia.md](docs/marcos-de-referencia.md) | Correspondencia con NIST (AI RMF, AI 600-1, SP 800-218A y AI 100-2), ISO/IEC 42001 y CIS Controls |
 | [plantillas/lista-de-comprobacion.md](plantillas/lista-de-comprobacion.md) | Registro de aprobación de un modelo |
 | [plantillas/inventario-modelos.csv](plantillas/inventario-modelos.csv) | Inventario de modelos |
 | [scripts/](scripts/) | Descarga, revisión y ejecución aislada |
@@ -104,6 +104,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 - Ollama. [FAQ](https://docs.ollama.com/faq)
 - CERT Polska. [CVE-2026-103663](https://cert.pl/en/posts/2026/10/CVE-2026-103663/)
 - NIST. [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+- NIST. [AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), [SP 800-218A](https://csrc.nist.gov/pubs/sp/800/218/a/final) y [AI 100-2 E2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf)
 
 ## Licencia
 
