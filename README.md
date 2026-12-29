@@ -39,7 +39,19 @@ El detalle de cada control está en [docs/controles.md](docs/controles.md).
 
 ## Inicio rápido
 
-Requisitos: Python 3, Docker, `curl` y `jq`.
+### Requisitos previos
+
+| Requisito | Detalle |
+|---|---|
+| Sistema | Ubuntu o Kali, o WSL2 en Windows |
+| Memoria | Suficiente para el modelo: unos 8 GB de RAM para uno de 4B sin GPU |
+| GPU | Opcional. Se recomienda una NVIDIA RTX a partir de modelos de 8B |
+| Driver de NVIDIA y NVIDIA Container Toolkit | Solo si se usa GPU |
+| Programas | Python 3, Docker, `curl` y `jq` |
+
+La instalación paso a paso de los drivers y de Docker está en [docs/requisitos.md](docs/requisitos.md).
+
+### Preparación
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -71,6 +83,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 
 | Ruta | Descripción |
 |---|---|
+| [docs/requisitos.md](docs/requisitos.md) | Hardware, drivers de NVIDIA en Ubuntu y Kali, Docker y problemas frecuentes |
 | [docs/controles.md](docs/controles.md) | Modelo de amenazas y detalle de los siete controles |
 | [docs/ollama.md](docs/ollama.md) | Configuración segura de Ollama |
 | [docs/respuesta-a-incidentes.md](docs/respuesta-a-incidentes.md) | Actuación ante un modelo sospechoso |
@@ -92,6 +105,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 |---|---|
 | `descargar.sh` y `revisar_gguf.py` | Probados con el GGUF oficial de Qwen2.5-0.5B-Instruct |
 | `ejecutar-aislado.sh`, modos `chat` y `servidor` | Probados con el paquete de llama.cpp de conda-forge. Pendiente con la imagen oficial de Docker |
+| Instalación de drivers, Docker y NVIDIA Container Toolkit | Basada en la documentación oficial. Pendiente de prueba en equipos físicos |
 | Uso de GPU, puente TCP con `socat` y configuración de Ollama | Pendientes de prueba |
 
 ## Fuentes
