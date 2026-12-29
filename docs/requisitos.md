@@ -42,10 +42,10 @@ En una máquina virtual de VMware Workstation se deben omitir los pasos 3 y 5 y 
 
 ## 3. Driver de NVIDIA
 
-Comprobar primero que el sistema detecta la tarjeta y si Secure Boot está activado:
+En Ubuntu o Kali instalados en el equipo, comprobar primero qué tarjeta detecta el sistema y si Secure Boot está activado. En WSL2, pasar directamente a su [apartado](#wsl2).
 
 ```bash
-lspci | grep -i nvidia
+lspci | grep -Ei 'vga|3d|display'
 mokutil --sb-state
 ```
 
@@ -102,15 +102,42 @@ La documentación de Kali no trata Secure Boot. Si está activado, el kernel pue
 
 ### WSL2
 
-Instalar el driver de NVIDIA para Windows y actualizar WSL desde PowerShell con `wsl --update`. NVIDIA indica [no instalar ningún driver de Linux dentro de WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html).
+Estos pasos son iguales para Ubuntu y Kali.
+
+1. Identificar la tarjeta desde PowerShell. `lspci` no muestra el modelo real dentro de WSL2:
+
+   ```powershell
+   Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion
+   ```
+
+2. Instalar el [driver de NVIDIA para Windows](https://www.nvidia.com/Download/index.aspx).
+
+3. Actualizar WSL, reiniciarlo y confirmar que la distribución usa la versión 2:
+
+   ```powershell
+   wsl --update
+   wsl --shutdown
+   wsl --list --verbose
+   ```
+
+NVIDIA indica [no instalar ningún driver de Linux dentro de WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html). En Kali sobre WSL2 no se deben instalar `nvidia-driver` ni las cabeceras del kernel.
+
+Si `nvidia-smi` no se encuentra dentro de WSL2, usar `/usr/lib/wsl/lib/nvidia-smi`.
+
+Docker necesita [systemd](https://learn.microsoft.com/en-us/windows/wsl/systemd) para arrancar como servicio. Si `systemctl` indica que el sistema no se inició con systemd, añadir estas líneas a `/etc/wsl.conf` dentro de la distribución y ejecutar `wsl --shutdown` en PowerShell:
+
+```ini
+[boot]
+systemd=true
+```
 
 ### Comprobación
 
 ```bash
-nvidia-smi
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 ```
 
-Debe mostrar el modelo de la tarjeta, la versión del driver y la memoria disponible.
+Debe mostrar el modelo de la tarjeta, su memoria y la versión del driver. Con la memoria se puede elegir un modelo en [modelos.md](modelos.md).
 
 ## 4. Docker y herramientas
 

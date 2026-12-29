@@ -49,7 +49,68 @@ El detalle de cada control está en [docs/controles.md](docs/controles.md).
 | Driver de NVIDIA y NVIDIA Container Toolkit | Solo si se usa GPU |
 | Programas | Python 3, Docker, `curl` y `jq` |
 
-La instalación paso a paso de los drivers y de Docker está en [docs/requisitos.md](docs/requisitos.md). Para elegir un modelo según la memoria de la GPU, consultar [docs/modelos.md](docs/modelos.md).
+### Comprobar la tarjeta e instalar el driver
+
+Solo es necesario si se va a usar GPU. Sin ella, continuar en [Preparación](#preparación).
+
+**1. Identificar la tarjeta**
+
+En Ubuntu o Kali:
+
+```bash
+lspci | grep -Ei 'vga|3d|display'
+```
+
+En Windows, desde PowerShell. En WSL2 no se debe usar `lspci`, porque no muestra el modelo real de la tarjeta:
+
+```powershell
+Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion
+```
+
+Si no aparece ninguna tarjeta NVIDIA, se debe usar solo la CPU.
+
+**2. Instalar el driver, según el entorno**
+
+Ubuntu. El primer comando marca el driver recomendado (`recommended`):
+
+```bash
+ubuntu-drivers devices
+sudo ubuntu-drivers install
+sudo reboot
+```
+
+Kali. Actualizar y reiniciar antes de instalar:
+
+```bash
+sudo apt update && sudo apt -y full-upgrade
+sudo reboot
+```
+
+```bash
+sudo apt install -y linux-headers-amd64 nvidia-driver
+sudo reboot
+```
+
+WSL2, con Ubuntu o con Kali. Instalar el [driver de NVIDIA para Windows](https://www.nvidia.com/Download/index.aspx) y, después, ejecutar en PowerShell:
+
+```powershell
+wsl --update
+wsl --shutdown
+```
+
+**No instalar ningún driver de NVIDIA dentro de WSL2**, tampoco `nvidia-driver` en Kali.
+
+**3. Comprobar el driver y la memoria de la tarjeta**
+
+Funciona en los tres entornos:
+
+```bash
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+```
+
+Con el valor de `memory.total` se puede elegir un modelo en [docs/modelos.md](docs/modelos.md).
+
+Para usar la GPU desde Docker falta un paso más, NVIDIA Container Toolkit. Ese paso, la instalación de Docker y la solución de problemas están en [docs/requisitos.md](docs/requisitos.md).
 
 ### Preparación
 
@@ -83,7 +144,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 
 | Ruta | Descripción |
 |---|---|
-| [docs/requisitos.md](docs/requisitos.md) | Hardware, drivers de NVIDIA en Ubuntu y Kali, Docker y problemas frecuentes |
+| [docs/requisitos.md](docs/requisitos.md) | Hardware, drivers de NVIDIA en Ubuntu, Kali y WSL2, Docker y problemas frecuentes |
 | [docs/modelos.md](docs/modelos.md) | Modelos para Blue Team y Red Team con 10, 12, 16, 24 y 32 GB de VRAM |
 | [docs/controles.md](docs/controles.md) | Modelo de amenazas y detalle de los siete controles |
 | [docs/ollama.md](docs/ollama.md) | Configuración segura de Ollama |
