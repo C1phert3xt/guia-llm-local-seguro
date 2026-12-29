@@ -33,15 +33,20 @@ Las vías de salida, la forma de comprobarlo y la correspondencia con ISO/IEC 27
 
 ## Controles
 
-| ID | Control | Objetivo | Evidencia |
-|---|---|---|---|
-| LLM-01 | Origen verificado | Evitar la suplantación del autor | Repositorio y licencia registrados |
-| LLM-02 | Formato sin pickle | Evitar la ejecución de código al cargar | Extensión del archivo |
-| LLM-03 | Revisión fijada | Evitar cambios posteriores a la revisión | Commit completo |
-| LLM-04 | Integridad comprobada | Confirmar que el archivo es el publicado | SHA-256 en el inventario |
-| LLM-05 | Plantilla de chat revisada | Detectar instrucciones ocultas | Informe de `revisar_gguf.py` |
-| LLM-06 | Ejecución aislada | Impedir la salida de datos y limitar el impacto | Configuración del contenedor |
-| LLM-07 | Agente supervisado | Impedir acciones no autorizadas | Registro de aprobaciones |
+<table>
+<thead>
+<tr><th>ID</th><th>Control</th><th>Objetivo</th><th>Evidencia</th></tr>
+</thead>
+<tbody>
+<tr><td nowrap>LLM-01</td><td>Origen verificado</td><td>Evitar la suplantación del autor</td><td>Repositorio y licencia</td></tr>
+<tr><td nowrap>LLM-02</td><td>Formato sin pickle</td><td>Evitar la ejecución de código al cargar</td><td>Extensión del archivo</td></tr>
+<tr><td nowrap>LLM-03</td><td>Revisión fijada</td><td>Evitar cambios posteriores a la revisión</td><td>Commit completo</td></tr>
+<tr><td nowrap>LLM-04</td><td>Integridad comprobada</td><td>Confirmar que el archivo es el publicado</td><td>SHA-256 en el inventario</td></tr>
+<tr><td nowrap>LLM-05</td><td>Plantilla revisada</td><td>Detectar instrucciones ocultas</td><td>Informe de <code>revisar_gguf.py</code></td></tr>
+<tr><td nowrap>LLM-06</td><td>Ejecución aislada</td><td>Evitar fugas y limitar el impacto</td><td>Configuración del contenedor</td></tr>
+<tr><td nowrap>LLM-07</td><td>Agente supervisado</td><td>Impedir acciones no autorizadas</td><td>Registro de aprobaciones</td></tr>
+</tbody>
+</table>
 
 El detalle de cada control está en [docs/controles.md](docs/controles.md).
 

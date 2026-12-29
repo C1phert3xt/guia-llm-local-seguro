@@ -12,7 +12,7 @@
 | Suplantación del autor | Nombres similares y copias publicadas por terceros | LLM-01 |
 | Sustitución posterior del archivo | Ramas y etiquetas, como `main` | LLM-03, LLM-04 |
 | Vulnerabilidad del motor de inferencia | Procesamiento del archivo o API expuesta | LLM-06 |
-| Comportamiento oculto en los pesos | Parámetros del modelo | Sin detección; LLM-06 y LLM-07 limitan el impacto |
+| Comportamiento oculto en los pesos | Parámetros del modelo | LLM-06, LLM-07 (limitan el impacto, no lo detectan) |
 
 **Antecedentes.** En diciembre de 2026, JFrog documentó un [modelo falso de Qwen4 en Hugging Face](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/) cuya plantilla de chat inducía a los agentes con acceso a la shell a descargar un troyano. En un [estudio académico sobre plantillas manipuladas](https://arxiv.org/abs/2602.04653), los escáneres de Hugging Face no emitieron alertas sobre los modelos de prueba.
 

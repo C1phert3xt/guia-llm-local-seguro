@@ -8,7 +8,7 @@ Esta correspondencia es una interpretación propia y orientativa. Aplicar la gu�
 |---|---|---|---|
 | LLM-01 Origen | GOVERN 6.1, MAP 4.1 | A.10.3 Proveedores | 16.5 Componentes de terceros actualizados y confiables |
 | LLM-02 Formato | MAP 4.2 | A.4.4 Herramientas | 16.5 Componentes de terceros actualizados y confiables |
-| LLM-03 Revisión y LLM-04 Integridad | GOVERN 1.6 | A.4.2 Documentación de recursos | 2.1 Inventario de software; 16.4 Inventario de componentes de terceros |
+| LLM-03 Revisión<br>LLM-04 Integridad | GOVERN 1.6 | A.4.2 Documentación de recursos | 2.1 Inventario de software; 16.4 Inventario de componentes de terceros |
 | LLM-05 Plantilla | MAP 4.2, MEASURE 2.7 | A.6.2.4 Verificación y validación | 16.5 Componentes de terceros actualizados y confiables |
 | LLM-06 Aislamiento | MANAGE 3.1 | A.4.5 Recursos de cómputo; A.6.2.5 Despliegue | 4.1 Configuración segura; 13.4 Filtrado entre segmentos |
 | LLM-06 Mantenimiento | MANAGE 3.1 | A.6.2.6 Operación y monitoreo | 7.1 Gestión de vulnerabilidades; 7.4 Parches de aplicaciones |
@@ -27,7 +27,7 @@ Estado comprobado el 29 de diciembre de 2026.
 |---|---|---|
 | LLM-01 Origen | PW.4.4: verificar la procedencia de los modelos adquiridos | GV-6.1: diligencia sobre terceros; MG-3.1-005: revisar las fichas de modelos de terceros |
 | LLM-02 Formato | PW.4.4: analizar los modelos en busca de vulnerabilidades y contenido malicioso antes de usarlos | MG-3.1-002: probar riesgos de la cadena de suministro, como el malware |
-| LLM-03 Revisión y LLM-04 Integridad | PW.4.4: verificar la integridad; PS.3.2: registrar la procedencia del modelo y sus componentes | GV-1.6-003: datos que debe contener el inventario |
+| LLM-03 Revisión<br>LLM-04 Integridad | PW.4.4: verificar la integridad; PS.3.2: registrar la procedencia del modelo y sus componentes | GV-1.6-003: datos que debe contener el inventario |
 | LLM-05 Plantilla | PW.4.4: probar a fondo los componentes adquiridos | MS-2.7: evaluación de seguridad, incluida la inyección de instrucciones |
 | LLM-06 Aislamiento | PO.5.1: separar entornos y aplicar el mínimo privilegio | MG-3.1-001: aplicar controles a los modelos de terceros |
 | LLM-07 Agente | Sin correspondencia directa | MS-2.7: evaluación de seguridad, incluida la inyección de instrucciones |
