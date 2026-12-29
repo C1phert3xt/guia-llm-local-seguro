@@ -1,0 +1,96 @@
+# Guía de adopción segura de modelos de lenguaje locales
+
+Procedimiento técnico para seleccionar, descargar, verificar y ejecutar modelos de lenguaje (LLM) de pesos abiertos en infraestructura propia.
+
+| | |
+|---|---|
+| **Versión** | 1.0 |
+| **Fecha de revisión** | 29 de diciembre de 2026 |
+| **Responsable** | Clipeus Lab |
+| **Próxima revisión** | Trimestral, o ante una vulnerabilidad relevante del motor de inferencia |
+
+## Resumen
+
+Ejecutar un modelo en infraestructura propia evita enviar datos a un proveedor externo. No protege frente a un modelo manipulado. Un archivo descargado puede ejecutar código al cargarse, incluir instrucciones ocultas en su plantilla de chat o aprovechar un fallo del motor que lo procesa.
+
+Esta guía define siete controles. Los cinco primeros reducen la probabilidad de introducir un modelo malicioso. Los dos últimos limitan el impacto si los anteriores fallan.
+
+## Alcance
+
+**Incluye** modelos en formato GGUF y safetensors obtenidos de Hugging Face, y su ejecución con llama.cpp u Ollama en Linux o WSL2.
+
+**No incluye** el entrenamiento, el ajuste fino, los servicios de IA en la nube ni la evaluación de sesgos o de calidad de las respuestas.
+
+## Controles
+
+| ID | Control | Objetivo | Evidencia |
+|---|---|---|---|
+| LLM-01 | Origen verificado | Evitar la suplantación del autor | Repositorio y licencia registrados |
+| LLM-02 | Formato sin pickle | Evitar la ejecución de código al cargar | Extensión del archivo |
+| LLM-03 | Revisión fijada | Evitar cambios posteriores a la revisión | Commit completo |
+| LLM-04 | Integridad comprobada | Confirmar que el archivo es el publicado | SHA-256 en el inventario |
+| LLM-05 | Plantilla de chat revisada | Detectar instrucciones ocultas | Informe de `revisar_gguf.py` |
+| LLM-06 | Ejecución aislada | Impedir la salida de datos y limitar el impacto | Configuración del contenedor |
+| LLM-07 | Agente supervisado | Impedir acciones no autorizadas | Registro de aprobaciones |
+
+El detalle de cada control está en [docs/controles.md](docs/controles.md).
+
+## Inicio rápido
+
+Requisitos: Python 3, Docker, `curl` y `jq`.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install huggingface_hub gguf
+```
+
+**1. Descargar una revisión concreta, verificar su integridad y registrarla**
+
+```bash
+./scripts/descargar.sh ORG/REPO COMMIT modelo.gguf modelos
+```
+
+El commit completo, de 40 caracteres, figura en **Files and versions > History** del repositorio en Hugging Face.
+
+**2. Comparar la plantilla de chat con la del modelo original**
+
+```bash
+hf download ORG/REPO-ORIGINAL tokenizer_config.json --revision COMMIT-ORIGINAL --local-dir original
+python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer_config.json
+```
+
+**3. Ejecutar el modelo sin red, sin privilegios y en solo lectura**
+
+```bash
+./scripts/ejecutar-aislado.sh chat modelos/modelo.gguf
+```
+
+## Contenido del repositorio
+
+| Ruta | Descripción |
+|---|---|
+| [docs/controles.md](docs/controles.md) | Modelo de amenazas y detalle de los siete controles |
+| [docs/ollama.md](docs/ollama.md) | Configuración segura de Ollama |
+| [docs/respuesta-a-incidentes.md](docs/respuesta-a-incidentes.md) | Actuación ante un modelo sospechoso |
+| [docs/marcos-de-referencia.md](docs/marcos-de-referencia.md) | Correspondencia con NIST AI RMF, ISO/IEC 42001 y CIS Controls |
+| [plantillas/lista-de-comprobacion.md](plantillas/lista-de-comprobacion.md) | Registro de aprobación de un modelo |
+| [plantillas/inventario-modelos.csv](plantillas/inventario-modelos.csv) | Inventario de modelos |
+| [scripts/](scripts/) | Descarga, revisión y ejecución aislada |
+
+## Limitaciones
+
+- Ningún control de esta guía detecta un comportamiento oculto en los pesos. Un modelo puede superar los siete y estar manipulado.
+- Las señales de `revisar_gguf.py` son heurísticas y se pueden evadir. No sustituyen la lectura de la plantilla.
+- `revisar_gguf.py` también procesa el archivo. Ante un modelo de alto riesgo, debe ejecutarse en una máquina virtual.
+- Un contenedor comparte el núcleo con el anfitrión y no ofrece el aislamiento de una máquina virtual.
+
+## Fuentes
+
+- JFrog Security Research. [Agent Takeout](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)
+- [Inference-Time Backdoors via Chat Templates](https://arxiv.org/abs/2602.04653)
+- Hugging Face. [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle)
+- Hugging Face. [Command Line Interface](https://huggingface.co/docs/huggingface_hub/guides/cli)
+- llama.cpp. [Security Policy](https://github.com/ggml-org/llama.cpp/blob/master/SECURITY.md)
+- Ollama. [FAQ](https://docs.ollama.com/faq)
+- CERT Polska. [CVE-2026-103663](https://cert.pl/en/posts/2026/10/CVE-2026-103663/)
+- NIST. [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)

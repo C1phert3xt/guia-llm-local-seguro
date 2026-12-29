@@ -1,0 +1,8 @@
+*.gguf
+*.safetensors
+.cache/
+modelos/
+socket-llm/
+.venv/
+__pycache__/
+/inventario-modelos.csv
