@@ -1,5 +1,7 @@
 # Guía de adopción segura de modelos de lenguaje locales
 
+![Los siete controles en tres fases. Selección y descarga: LLM-01 origen verificado, LLM-02 formato sin pickle, LLM-03 revisión fijada. Verificación: LLM-04 integridad comprobada, LLM-05 plantilla revisada. Operación: LLM-06 ejecución aislada, LLM-07 agente supervisado.](docs/img/controles.png)
+
 Procedimiento técnico para seleccionar, descargar, verificar y ejecutar modelos de lenguaje (LLM) de pesos abiertos en infraestructura propia.
 
 | | |
