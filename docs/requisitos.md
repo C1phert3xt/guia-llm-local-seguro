@@ -25,6 +25,8 @@ Los tamaños de archivo corresponden a los GGUF oficiales de Qwen3. Las cifras d
 - Espacio en disco para el modelo y la imagen de Docker. Se recomienda reservar al menos 30 GB.
 - Para usar GPU, una tarjeta NVIDIA compatible con CUDA. La serie RTX lo es. Ollama requiere además la [versión 550 o posterior del driver](https://github.com/ollama/ollama/blob/main/docs/gpu.mdx), o la 570 en tarjetas GTX 10xx y anteriores.
 
+La selección de modelos por VRAM está en [modelos.md](modelos.md).
+
 Las GPU AMD quedan fuera del alcance de esta guía, aunque llama.cpp publica imágenes para ROCm y Vulkan.
 
 ## 2. Entorno de instalación

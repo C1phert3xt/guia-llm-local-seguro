@@ -49,7 +49,7 @@ El detalle de cada control está en [docs/controles.md](docs/controles.md).
 | Driver de NVIDIA y NVIDIA Container Toolkit | Solo si se usa GPU |
 | Programas | Python 3, Docker, `curl` y `jq` |
 
-La instalación paso a paso de los drivers y de Docker está en [docs/requisitos.md](docs/requisitos.md).
+La instalación paso a paso de los drivers y de Docker está en [docs/requisitos.md](docs/requisitos.md). Para elegir un modelo según la memoria de la GPU, consultar [docs/modelos.md](docs/modelos.md).
 
 ### Preparación
 
@@ -84,6 +84,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 | Ruta | Descripción |
 |---|---|
 | [docs/requisitos.md](docs/requisitos.md) | Hardware, drivers de NVIDIA en Ubuntu y Kali, Docker y problemas frecuentes |
+| [docs/modelos.md](docs/modelos.md) | Modelos para Blue Team y Red Team con 10, 12, 16, 24 y 32 GB de VRAM |
 | [docs/controles.md](docs/controles.md) | Modelo de amenazas y detalle de los siete controles |
 | [docs/ollama.md](docs/ollama.md) | Configuración segura de Ollama |
 | [docs/respuesta-a-incidentes.md](docs/respuesta-a-incidentes.md) | Actuación ante un modelo sospechoso |
@@ -106,6 +107,7 @@ python scripts/revisar_gguf.py modelos/modelo.gguf --original original/tokenizer
 | `descargar.sh` y `revisar_gguf.py` | Probados con el GGUF oficial de Qwen2.5-0.5B-Instruct |
 | `ejecutar-aislado.sh`, modos `chat` y `servidor` | Probados con el paquete de llama.cpp de conda-forge. Pendiente con la imagen oficial de Docker |
 | Instalación de drivers, Docker y NVIDIA Container Toolkit | Basada en la documentación oficial. Pendiente de prueba en equipos físicos |
+| Modelos recomendados y conversión a GGUF | Origen, licencia y tamaño comprobados. Pendiente de prueba en cada GPU |
 | Uso de GPU, puente TCP con `socat` y configuración de Ollama | Pendientes de prueba |
 
 ## Fuentes
